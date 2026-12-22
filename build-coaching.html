@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Team Engine | Hands-On AI Mentorship for Non-Coders | MelCole AI Ed</title>
+<meta name="description" content="Hands-on AI mentorship for non-coders. Build your own AI team — live, with an AI professor beside you — in an organized workspace for your notes, projects and AI instructions, backed up twice.">
+<!--
+  ============================================================
+  MEL: WHERE TO PASTE YOUR REAL LINKS LATER
+  1. STRIPE — Build Session ($750): replace the href on the
+     "I'm Interested in a Build Session" button in the Pricing section.
+  2. STRIPE — Build Program ($10,000): replace the href on the
+     "Explore the Build Program" button in the Pricing section.
+  3. BOOKING — Standing Mentorship + Organizations: replace the
+     href on the "Start a Conversation" buttons with your
+     calendar / booking link.
+  Until then, every button points to https://melcoleaied.com
+  (your TEAM opt-in / waitlist) so no visitor hits a dead link.
+  ============================================================
+-->
+<style>
+  :root{
+    --navy:#0a2540; --navy2:#0b2239; --navy3:#123a5c;
+    --teal:#0ea5a4; --teal-dark:#0b7c7b; --teal-light:#e6f7f7;
+    --gold:#c9a227;
+    --ink:#1f2a37; --muted:#5b6b7c; --bg:#ffffff; --bg-soft:#f6f9fb;
+    --border:#dbe5ee; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:96px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--teal-dark);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:rgba(10,37,64,.97);z-index:10;border-bottom:3px solid var(--gold)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;letter-spacing:.02em;min-width:0;line-height:1.25}
+  .logo-frame{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#fff;flex:0 0 auto}
+  .logo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+  .logo-frame-header{width:42px;height:42px}
+  .logo-frame-hero{width:88px;height:88px}
+  .brand small{display:block;font-weight:500;color:#bcd3e6;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  .nav-links{display:flex;align-items:center;flex-wrap:nowrap}
+  .nav-links a{color:#dbeafe;margin-left:22px;font-size:.95rem;flex:0 0 auto}
+  .nav-links a.cta{background:var(--gold);color:var(--navy2);padding:8px 16px;border-radius:999px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.15}
+  @media(max-width:760px){.nav-links a:not(.cta){display:none}}
+  .hero{background:linear-gradient(160deg,var(--navy2),var(--navy) 55%,var(--navy3));color:#fff;padding:64px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:44px;align-items:center}
+  .hero-copy{min-width:0}
+  .hero-logo{margin-bottom:22px}
+  .hero-photo{margin:0;min-width:0}
+  .hero-photo img{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;border-radius:18px;border:3px solid rgba(201,162,39,.75);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+  .hero-photo figcaption{color:#cfe0ee;font-size:.9rem;margin-top:10px;text-align:center}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin-bottom:16px}
+  .hero h1{font-size:2.7rem;line-height:1.12;max-width:760px}
+  .hero h1 span{color:var(--teal)}
+  .hero p.lede{font-size:1.18rem;color:#d7e6f2;max-width:700px;margin:20px 0 28px}
+  .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+  .hero-support{margin-top:16px;color:#d7e6f2;font-size:.98rem}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:1rem}
+  .btn-gold{background:var(--gold);color:var(--navy2)}
+  .btn-outline{border:2px solid var(--teal);color:#fff}
+  .hero-note{margin-top:18px;color:#9fb8cc;font-size:.92rem}
+  .strip{background:var(--teal-light);border-bottom:1px solid var(--border)}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:26px 0;text-align:center}
+  .strip b{display:block;font-size:1.35rem;color:var(--navy)}
+  .strip span{font-size:.88rem;color:var(--muted)}
+  .strip-note{max-width:900px;margin:0 auto;padding:0 0 24px;text-align:center;color:var(--muted);font-size:.9rem}
+  @media(max-width:760px){.strip-grid{grid-template-columns:repeat(2,1fr)}}
+  section{padding:64px 0}
+  section.soft{background:var(--bg-soft)}
+  h2{font-size:2rem;color:var(--navy);line-height:1.2;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .card .num{font-size:.85rem;font-weight:800;color:var(--teal-dark);letter-spacing:.12em}
+  .card h3{color:var(--navy);margin:8px 0 8px;font-size:1.12rem}
+  .card p{font-size:.96rem;color:var(--muted)}
+  .builds{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .builds-subhead{color:var(--navy);font-size:1.45rem;line-height:1.25;margin:34px 0 18px}
+  .team-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .team-table-wrap .team{min-width:560px}
+  @media(max-width:760px){.builds{grid-template-columns:1fr}}
+  .build{border-left:5px solid var(--teal)}
+  .build .who{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .team{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border)}
+  .team th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:.92rem}
+  .team td{padding:12px 16px;border-top:1px solid var(--border);font-size:.96rem}
+  .team td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  @media(max-width:900px){.pricing{grid-template-columns:1fr}}
+  .price-card{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;position:relative}
+  .price-card.recommended{border-color:var(--gold);box-shadow:0 12px 32px rgba(10,37,64,.12)}
+  .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy2);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .price-card h3{color:var(--navy);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}
+  .price{font-size:2.4rem;font-weight:800;color:var(--navy);margin:10px 0 2px}
+  .price-card .tagline{font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .price-card p.desc{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+  .price-card ul{list-style:none;margin:0 0 22px}
+  .price-card li{padding:6px 0 6px 24px;position:relative;font-size:.95rem}
+  .price-card li::before{content:"✓";position:absolute;left:0;color:var(--teal-dark);font-weight:800}
+  .price-card .btn{margin-top:auto;text-align:center}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff}
+  .orgs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+  @media(max-width:760px){.orgs{grid-template-columns:1fr}}
+  .org-who{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  details{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px}
+  summary{font-weight:700;color:var(--navy);cursor:pointer}
+  details p{color:var(--muted);margin-top:8px;font-size:.96rem}
+  .final{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final p{color:#cfe0ee;max-width:620px;margin:0 auto 26px}
+  footer{background:var(--navy2);color:#8fa9bf;padding:30px 0;font-size:.9rem;text-align:center}
+  footer a{color:#cfe0ee}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-photo{max-width:560px}
+  }
+  @media(max-width:640px){
+    html{scroll-padding-top:84px}
+    .wrap{padding:0 16px}
+    .nav{gap:12px}
+    .brand{gap:9px;font-size:.95rem}
+    .brand small{font-size:.68rem}
+    .nav-links a.cta{margin-left:10px;padding:8px 13px}
+    .hero{padding:34px 0 40px}
+    .logo-frame-hero{width:56px;height:56px}
+    .hero-logo{margin-bottom:14px}
+    .kicker{font-size:.74rem;margin-bottom:10px}
+    .hero h1{font-size:2rem;line-height:1.1}
+    .hero p.lede{font-size:1rem;margin:14px 0 20px}
+    .hero-actions .btn{padding:12px 19px}
+    .hero-photo{margin-top:4px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="logo-frame logo-frame-header"><img src="logo.png" alt="MelCole AI Ed logo" width="42" height="42"></span>
+      <div>MelCole AI Ed<small>The AI Team Engine</small></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#builds">What You'll Build</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <!-- TODO Mel: this nav CTA can point to your booking link later -->
+      <a class="cta" href="https://melcoleaied.com">Start Here</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="logo-frame logo-frame-hero hero-logo"><img src="logo.png" alt="MelCole AI Ed logo" width="88" height="88"></span>
+      <div class="kicker">Hands-On AI Mentorship for Non-Coders</div>
+      <h1>Build an AI team that takes repetitive work off your plate.</h1>
+      <p class="lede">I did the work of five people for years. Then I built an AI team to help me. Now I teach professionals and business owners how to build their own. We work together on the tasks taking up your week — checking requests, preparing meetings, creating content or following up with clients. You stay in control. No coding experience required.</p>
+      <div class="hero-actions">
+        <!-- TODO Mel: hero CTA — swap href for your booking link when ready -->
+        <a class="btn btn-gold" href="downloads/ai-team-engine-setup-guide.pdf">Get the Free AI Team Setup Guide</a>
+        <a class="btn btn-outline" href="https://melcoleaied.com">Explore Working With Mel</a>
+      </div>
+      <p class="hero-support">Start with the free guide. If you already know what you want to build, let's talk about it.</p>
+      <p class="hero-note">For busy professionals, solopreneurs and small-business owners ready to put AI to work on the tasks they already do.</p>
+    </div>
+    <figure class="hero-photo">
+      <img src="mel-hero.jpg" alt="Mel Cole wearing her black racing jacket" width="3024" height="4032">
+      <figcaption>Mel Cole · FIU Adjunct Professor · Founder of MelCole AI Ed</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="strip-grid">
+      <div><b>5,200 minutes → 2 seconds</b><span>Checking 32 requests with an AI-written script, with human oversight</span></div>
+      <div><b>~30 minutes → a fraction of a second</b><span>Automating kickoff call setup</span></div>
+      <div><b>34 tasks</b><span>What started as a two-person role with 3–5 tasks grew into the work I managed alone</span></div>
+      <div><b>FIU Adjunct Professor</b><span>MSIS. I teach non-coders how to build their own AI teams.</span></div>
+    </div>
+    <p class="strip-note">These are results from my own workflows. Your results will depend on the work, the tools and the process you build.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>I did five jobs alone. Then I built my AI team.</h2>
+    <p class="sub">I was hired to take over a two-person role that started with three to five tasks. It grew to 34. For years, I did the work of five people myself.</p>
+    <p class="sub">Eventually, I started giving AI specific responsibilities. One assistant organizes the research. Another builds and edits. Another checks the work. I make the decisions and approve what goes out.</p>
+    <p class="sub">That's the approach I teach today. We start with the work taking up your time, build a system around it and make sure you understand how to run it yourself.</p>
+    <p class="sub" style="margin-bottom:0"><strong>You can't direct a team you've never built.</strong></p>
+  </div>
+</section>
+
+<section class="soft" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Designed around the work you actually do. Built in real time, in your accounts, on your real work.</p>
+    <div class="steps">
+      <div class="card">
+        <div class="num">01 · SCOPE</div>
+        <h3>We choose the task worth tackling first</h3>
+        <p>A free 30-minute conversation about your role, your business, and the work that eats your week. We choose the task where automation could make the biggest practical difference.</p>
+      </div>
+      <div class="card">
+        <div class="num">02 · BUILD</div>
+        <h3>We build it together, live</h3>
+        <p>Hands-on sessions in the actual tools. You're at the keyboard making the calls while your AI team takes shape around your real tasks — not exercises.</p>
+      </div>
+      <div class="card">
+        <div class="num">03 · DELIVER</div>
+        <h3>You keep working systems</h3>
+        <p>Not a certificate — working workflows, automations, and an AI team set up in your own accounts. Everything we build is yours, from the first session.</p>
+      </div>
+      <div class="card">
+        <div class="num">04 · DEBRIEF</div>
+        <h3>You get the map for what's next</h3>
+        <p>A written summary of what you built, how to use it and what to tackle next: what you can do now, where your team is strong, what to build next, and what it means for the decisions in front of you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>The team you'll meet — and then make your own</h2>
+    <p class="sub">Here's how my AI team works — I give each assistant a specific job. That makes it easier to check the work, catch mistakes and decide what happens next. You and I will design a version that fits your responsibilities.</p>
+    <div class="team-table-wrap" aria-label="AI team roles table">
+    <table class="team">
+      <tr><th>Role</th><th>Who fills it</th><th>What they own</th></tr>
+      <tr><td>Packager</td><td>Claude</td><td>Gathers research, organizes information and prepares drafts</td></tr>
+      <tr><td>Builder / Editor</td><td>Codex</td><td>Builds and edits the materials or systems we need</td></tr>
+      <tr><td>Validator / Publisher</td><td>Muse</td><td>Checks the work and publishes only after human approval</td></tr>
+      <tr><td>Visionary / Approver</td><td>You</td><td>Set the direction, review the results and make the final decision</td></tr>
+    </table>
+    </div>
+    <p class="sub" style="margin-top:18px">I use Obsidian to organize my notes, projects and instructions in files I control. I keep another copy in GitHub so I can review earlier versions and recover work when needed. We'll choose a setup that makes sense for you.</p>
+    <p class="sub" style="margin-bottom:0">We use tools and information you're authorized to use, following your organization's data and privacy requirements.</p>
+  </div>
+</section>
+
+<section class="soft" id="builds">
+  <div class="wrap">
+    <h2>What I've built — and what you could build</h2>
+    <p class="sub">Before I taught this, I used it in my own corporate work. Here are two examples of what happened when I gave AI a specific job and kept a human responsible for the result.</p>
+    <p class="sub">These are results from my own workflows. Your results will depend on the work, the tools and the process you build.</p>
+    <div class="builds">
+      <div class="card build">
+        <div class="who">Mel's Corporate Work</div>
+        <h3>Checking 32 requests in 2 seconds</h3>
+        <p>Checking 32 requests took 5,200 minutes by hand. I had AI write a script that ran those checks in 2 seconds. I kept a human in the loop to review the work and make the decisions. That's how I use AI. Give it the repetitive work. Keep the judgment with the person responsible.</p>
+      </div>
+      <div class="card build">
+        <div class="who">Mel's Corporate Work</div>
+        <h3>Kickoff call setup in a fraction of a second</h3>
+        <p>Setting up a kickoff call used to take me about 30 minutes. I automated the setup so it runs in a fraction of a second. Think about the things you set up the same way every week. That's where I'd look for your first build.</p>
+      </div>
+    </div>
+    <h3 class="builds-subhead">What could your AI team help you do?</h3>
+    <div class="builds">
+      <div class="card build">
+        <div class="who">Solo Business Owner</div>
+        <h3>A content engine that runs every week</h3>
+        <p>One idea in, a week of content out: your AI team drafts, packages, and queues posts and videos in your voice, and you spend your time approving instead of starting from a blank page.</p>
+      </div>
+      <div class="card build">
+        <div class="who">Mid-Career Professional</div>
+        <h3>An AI team that helps organize your work</h3>
+        <p>Your notes, projects, and priorities organized in Obsidian, backed up to GitHub, with AI roles assigned to the tasks that bury you — so the work of a small team comes from one desk: yours.</p>
+      </div>
+      <div class="card build">
+        <div class="who">Expert · Speaker · Creator</div>
+        <h3>An outreach and podcast pitch engine</h3>
+        <p>A system that finds the right shows and partners, drafts personable pitches in your voice, tracks every reply, and keeps the follow-ups from falling through the cracks.</p>
+      </div>
+      <div class="card build">
+        <div class="who">Small Business · Operations</div>
+        <h3>Help with scheduling, intake and follow-ups</h3>
+        <p>An AI layer over the work you already do — intake, scheduling, follow-ups, weekly summaries — that flags what needs your eyes and drafts the rest for your approval.</p>
+      </div>
+      <div class="card build">
+        <div class="who">Executive in Transition</div>
+        <h3>A personal AI operating system for your next role</h3>
+        <p>Walk into the next chapter measurably more capable: a research assistant tuned to your industry, a prep engine for big meetings, and a communication system that adapts to every audience.</p>
+      </div>
+      <div class="card build">
+        <div class="who">Your Scoping Call</div>
+        <h3>Don't see your build here?</h3>
+        <p>Good — the best first build is usually the specific one your week is begging for. Bring it to the free scoping call and we'll scope it together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Priced for individual leaders</h2>
+    <p class="sub">For professionals, founders, and leaders investing in their own capability. Simple checkout, no proposals or procurement required. Organizations: see below.</p>
+
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Build Session</h3>
+        <div class="price">$750</div>
+        <div class="tagline">One session · 90 minutes</div>
+        <p class="desc">Bring one task. We'll work on it together. We scope your highest-value use case, open the tools, and build it together. The right first step if you want to see what's possible before committing to more.</p>
+        <ul>
+          <li>One 90-minute hands-on co-build session</li>
+          <li>Free 30-minute pre-session scoping call</li>
+          <li>A workflow, document or automation we build together</li>
+          <li>Written summary of what was built and what to explore next</li>
+        </ul>
+        <p class="desc">Within 30 days, your $750 applies as a credit toward the Build Program — and this session counts as the first of the eight.</p>
+        <!-- TODO Mel: STRIPE — replace href below with your Stripe payment link for the $750 Build Session -->
+        <a class="btn btn-teal" href="https://melcoleaied.com">I'm Interested in a Build Session</a>
+      </div>
+
+      <div class="price-card recommended">
+        <div class="badge">Recommended</div>
+        <h3>Build Program</h3>
+        <div class="price">$10,000</div>
+        <div class="tagline">Eight sessions · 8 weeks</div>
+        <p class="desc">For leaders who want the skill to compound. Two real build projects, deeper systems, and the repeated practice that turns AI from a tool you try into a team you run.</p>
+        <ul>
+          <li>Free scoping call to define your two build projects</li>
+          <li>Eight 60-minute hands-on co-build sessions</li>
+          <li>Two build projects designed around the work you actually do</li>
+          <li>AI tool strategy recommendation for your context</li>
+          <li>Email support between sessions</li>
+          <li>A written roadmap for using and expanding what you've built</li>
+          <li>30-minute debrief call one week after the final session</li>
+        </ul>
+        <!-- TODO Mel: STRIPE — replace href below with your Stripe payment link for the $10,000 Build Program -->
+        <a class="btn btn-gold" href="https://melcoleaied.com">Explore the Build Program</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Standing Mentorship</h3>
+        <div class="price">Mentorship</div>
+        <div class="tagline">AI Team Mentorship · Ongoing</div>
+        <p class="desc">A working mentorship on your real operation. You keep building — with a mentor beside you — and the systems accumulate month over month. This one begins with a conversation, not a checkout.</p>
+        <ul>
+          <li>Two 60-minute working sessions each month</li>
+          <li>Async support between sessions</li>
+          <li>Systems built in your own accounts — you own everything from the first session</li>
+          <li>Three-month initial term, then month to month</li>
+        </ul>
+        <!-- TODO Mel: BOOKING — replace href below with your calendar/booking link for the Standing Mentorship conversation -->
+        <a class="btn btn-navy" href="https://melcoleaied.com">Start a Conversation</a>
+      </div>
+    </div>
+
+    <h2 style="margin-top:56px;font-size:1.5rem">For organizations investing in leadership capability</h2>
+    <p class="sub">The same hands-on method, scoped to your organization's context, with contracting your procurement team can actually process. Organizational engagements are scoped and priced separately.</p>
+    <div class="orgs">
+      <div class="card">
+        <div class="org-who">Organization · Mid-Market</div>
+        <h3>1:1 AI Team Mentorship</h3>
+        <p>Individual mentorship for leaders at mid-market organizations, in the same hands-on format — with the option to scope several leaders under one engagement.</p>
+        <p style="margin-top:14px"><!-- TODO Mel: BOOKING — replace href with your booking link --><a class="btn btn-navy" href="https://melcoleaied.com">Start a Conversation</a></p>
+      </div>
+      <div class="card">
+        <div class="org-who">Enterprise · Larger Organizations</div>
+        <h3>Executive AI Team Mentorship</h3>
+        <p>Mentorship for senior leadership, scoped to the organization's AI strategy, including capability briefs that show where fluency is strong — and where the gaps are.</p>
+        <p style="margin-top:14px"><!-- TODO Mel: BOOKING — replace href with your booking link --><a class="btn btn-navy" href="https://melcoleaied.com">Start a Conversation</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <p class="sub">Straight answers, no hype.</p>
+
+    <details>
+      <summary>How is this different from an AI course or certification?</summary>
+      <p>A course teaches general concepts to a general audience, and you leave with notes. This is 1:1 and scoped to your actual work: you leave with working systems in your own accounts, and the judgment that only comes from having built them. It's the difference between reading about a team and running one.</p>
+    </details>
+
+    <details>
+      <summary>Do I need to be technical?</summary>
+      <p>No. You need to be able to explain the work you do and recognize whether the result makes sense. Sometimes we'll use a no-code tool. Sometimes AI can write a script for a specific task, as it did when I automated my request checks. I'll help you understand what it's doing, how to test it and where human review belongs.</p>
+    </details>
+
+    <details>
+      <summary>Does this actually work on real business tasks?</summary>
+      <p>Yes. I built these systems for work I was responsible for. Checking 32 requests took 5,200 minutes by hand. I had AI write a script that ran the checks in 2 seconds, with a human still reviewing the work. I also automated kickoff call setup, which went from about 30 minutes to a fraction of a second. Those are my results. When we work together, we look at your process, decide what AI can handle and identify where you need to stay involved. Some tasks are good candidates for automation. Others need a person making the call.</p>
+    </details>
+
+    <details>
+      <summary>What tools do we use?</summary>
+      <p>We choose the tools together based on what you want to accomplish. Typical builds combine AI assistants (such as Claude, ChatGPT, and Gemini) with Obsidian as your Second Brain, GitHub as your backup, and no-code tools where they fit. Tool selection is part of the learning — you'll know why each one earned its place.</p>
+    </details>
+
+    <details>
+      <summary>Can I start with a single session before committing to the Program?</summary>
+      <p>Yes — that's exactly what the $750 Build Session is for. If you continue into the Build Program within 30 days, the full $750 is credited toward it and your session counts as the first of the eight.</p>
+    </details>
+
+    <details>
+      <summary>I lead a team. Is there a group version?</summary>
+      <p>Yes. Group and leadership-team formats are scoped under Organizations (above) — start with a conversation and we'll design the format around your leaders and your AI strategy. Many organizations pair a group session with 1:1 mentorship for the executive sponsor.</p>
+    </details>
+
+    <details>
+      <summary>What happens after the engagement ends?</summary>
+      <p>You keep everything: every system, workflow, and document we built lives in your accounts, plus your capability brief mapping where you are and what to build next. Nothing is held hostage — your Second Brain and your GitHub are yours.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>What's the one task you wish you could hand off?</h2>
+    <p>Think about the work you repeat every week. The requests you check. The meetings you set up. The follow-ups that keep piling up. Bring me that task. We'll look at what AI could handle, what needs your judgment and where it makes sense to start.</p>
+    <!-- TODO Mel: final CTA — swap href for your booking link when ready -->
+    <a class="btn btn-gold" href="https://melcoleaied.com">Take the First Step</a>
+    <p style="margin-top:16px;font-size:.92rem"><a href="downloads/ai-team-engine-setup-guide.pdf" style="color:var(--gold)">Prefer to explore on your own first? Download the free AI Team Engine Setup Guide.</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 MelCole AI Ed · Melodies Business Solutions. All rights reserved.<br>
+    <a href="https://melcoleaied.com">melcoleaied.com</a> · YouTube: @MelCole-AI-ed · Education, not financial or medical advice. No results are guaranteed — what you build depends on the work you put in.
+  </div>
+</footer>
+
+</body>
+</html>

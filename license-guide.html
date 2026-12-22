@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>License Your Repo — The Non-Coder's Guide to Adding a License on GitHub | MelCole AI Ed</title>
+<meta name="description" content="Your GitHub repo has no license — that means nobody can legally use your code. Fix it in about two minutes per repo with this plain-English guide. Just $1.">
+<!--
+  ============================================================
+  MEL: WHERE TO PASTE YOUR REAL LINKS LATER
+  1. $1 CHECKOUT — Replace the href on the "Get the Guide for $1"
+     buttons below with your Stripe payment link (or the
+     HighLevel/Springboard $1 product checkout on melcoleaied.com)
+     once it's created. Until then the buttons point to
+     https://melcoleaied.com so no visitor hits a dead link.
+  2. FREE-WITH-EMAIL OPTION (your call, Mel): if you decide to
+     also offer the guide free in exchange for an email address,
+     point a secondary button to the TEAM opt-in form on
+     melcoleaied.com and deliver the PDF from the welcome email.
+     The page leads with the $1 tripwire, per your direction:
+     "Better yet, people pay a buck."
+  ============================================================
+-->
+<style>
+  :root{
+    --navy:#0a2540; --navy2:#0b2239; --navy3:#123a5c;
+    --teal:#0ea5a4; --teal-dark:#0b7c7b; --teal-light:#e6f7f7;
+    --gold:#c9a227;
+    --ink:#1f2a37; --muted:#5b6b7c; --bg:#ffffff; --bg-soft:#f6f9fb;
+    --border:#dbe5ee; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--teal-dark);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:rgba(10,37,64,.97);z-index:10;border-bottom:3px solid var(--gold)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;letter-spacing:.02em}
+  .brand img{width:42px;height:42px;border-radius:50%;background:#fff}
+  .brand small{display:block;font-weight:500;color:#bcd3e6;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  .nav-links a{color:#dbeafe;margin-left:22px;font-size:.95rem}
+  .nav-links a.cta{background:var(--gold);color:var(--navy2);padding:8px 16px;border-radius:999px;font-weight:700}
+  @media(max-width:640px){.nav-links a:not(.cta){display:none}}
+  .hero{background:linear-gradient(160deg,var(--navy2),var(--navy) 55%,var(--navy3));color:#fff;padding:76px 0 64px}
+  .hero-logo{width:88px;height:88px;border-radius:50%;background:#fff;display:block;margin-bottom:22px}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin-bottom:16px}
+  .hero h1{font-size:2.6rem;line-height:1.12;max-width:780px}
+  .hero h1 span{color:var(--teal)}
+  .hero p.lede{font-size:1.18rem;color:#d7e6f2;max-width:700px;margin:20px 0 28px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:1rem}
+  .btn-gold{background:var(--gold);color:var(--navy2)}
+  .btn-outline{border:2px solid var(--teal);color:#fff;margin-left:10px}
+  .hero-note{margin-top:18px;color:#9fb8cc;font-size:.92rem}
+  section{padding:64px 0}
+  section.soft{background:var(--bg-soft)}
+  h2{font-size:2rem;color:var(--navy);line-height:1.2;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:720px;margin-bottom:34px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .card h3{color:var(--navy);margin:0 0 8px;font-size:1.12rem}
+  .card p{font-size:.96rem;color:var(--muted)}
+  .price-card{background:#fff;border:2px solid var(--gold);border-radius:var(--radius);padding:32px;max-width:560px;margin:0 auto;box-shadow:0 12px 32px rgba(10,37,64,.12);text-align:center;position:relative}
+  .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy2);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .price{font-size:3rem;font-weight:800;color:var(--navy);margin:8px 0 2px}
+  .price-card .tagline{font-weight:700;color:var(--teal-dark);margin-bottom:12px}
+  .price-card p.desc{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+  .price-card ul{list-style:none;margin:0 0 22px;text-align:left}
+  .price-card li{padding:6px 0 6px 24px;position:relative;font-size:.95rem}
+  .price-card li::before{content:"✓";position:absolute;left:0;color:var(--teal-dark);font-weight:800}
+  .price-card .btn{display:block;text-align:center}
+  details{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px}
+  summary{font-weight:700;color:var(--navy);cursor:pointer}
+  details p{color:var(--muted);margin-top:8px;font-size:.96rem}
+  .final{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final p{color:#cfe0ee;max-width:620px;margin:0 auto 26px}
+  footer{background:var(--navy2);color:#8fa9bf;padding:30px 0;font-size:.9rem;text-align:center}
+  footer a{color:#cfe0ee}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="logo.png" alt="MelCole AI Ed logo">
+      <div>MelCole AI Ed<small>Non-Coder Guides</small></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#inside">What's Inside</a>
+      <a href="#get">Get the Guide</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="https://melcoleaied.com">Start Here</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="hero-logo" src="logo.png" alt="MelCole AI Ed logo">
+    <div class="kicker">License Your Repo</div>
+    <h1>Your GitHub repo has no license. <span>That means nobody can legally use your code</span> — and you don't qualify for open-source perks.</h1>
+    <p class="lede">No license doesn't mean "free for everyone." It means the opposite: nobody has permission — not your students, not your viewers, not your customers. The fix takes about two minutes per repo. This guide walks you through it, click by click, in plain English.</p>
+    <!-- TODO Mel: replace this href with your Stripe / HighLevel $1 checkout link -->
+    <a class="btn btn-gold" href="https://melcoleaied.com">Get the Guide for $1</a>
+    <a class="btn btn-outline" href="#inside">See What's Inside</a>
+    <p class="hero-note">Instant PDF download · No code required · Written for non-coders</p>
+  </div>
+</div>
+
+<section id="inside">
+  <div class="wrap">
+    <h2>What's inside the guide</h2>
+    <p class="sub">Everything a non-coder needs to license a GitHub repo correctly — and understand why it matters before clicking anything.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Why a license matters</h3>
+        <p>The part nobody tells you: no license = no permission, even on a public repo. Plus the protection a license gives you, and why open-source programs (like Claude for Open Source) require an OSI-approved license before they'll even look at your application.</p>
+      </div>
+      <div class="card">
+        <h3>MIT vs Apache 2.0 vs GPL — in plain English</h3>
+        <p>The three licenses you'll actually hear about, translated out of lawyer, with a simple comparison table and one clear recommendation: MIT for giveaways, teaching, and templates.</p>
+      </div>
+      <div class="card">
+        <h3>Step-by-step GitHub instructions</h3>
+        <p>The two-minute web flow — Add file, name it LICENSE, choose the MIT template, commit — plus the upload method for a license file you already have. Follow-along simple, no jargon.</p>
+      </div>
+      <div class="card">
+        <h3>Badge, mistakes &amp; FAQ</h3>
+        <p>The one-line README badge that makes your repo look professional, the six common mistakes (wrong file name, blank copyright line, publishing secrets), and straight answers to the questions every creator asks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="get">
+  <div class="wrap">
+    <h2 style="text-align:center">Get License Your Repo</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">One small guide that fixes a silent problem in every repo you own.</p>
+    <div class="price-card">
+      <div class="badge">Non-Coder Guide</div>
+      <div class="price">$1</div>
+      <div class="tagline">Less than a coffee. Yours forever.</div>
+      <p class="desc">A buck — because the creators who pay even a dollar are the ones who actually finish the two-minute fix.</p>
+      <ul>
+        <li>The full guide as an instant PDF</li>
+        <li>Step-by-step GitHub template flow (no terminal, no code)</li>
+        <li>MIT vs Apache vs GPL comparison table</li>
+        <li>README badge line, copy-paste ready</li>
+        <li>The two-minute per-repo checklist</li>
+      </ul>
+      <!-- TODO Mel: replace this href with your Stripe / HighLevel $1 checkout link -->
+      <a class="btn btn-gold" href="https://melcoleaied.com">Get the Guide for $1</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Quick questions</h2>
+    <p class="sub">The short version — the guide has the long one.</p>
+    <details>
+      <summary>I'm not a coder. Is this really for me?</summary>
+      <p>Yes — it was written for you. If you can click "Add file" on GitHub, you can do everything in this guide. No terminal, no Git commands, no code.</p>
+    </details>
+    <details>
+      <summary>My repos are already public with no license. Too late?</summary>
+      <p>Not at all. Add the license today and it applies from the moment the LICENSE file lands in your repo. The guide's checklist takes about two minutes per repo.</p>
+    </details>
+    <details>
+      <summary>Why charge $1 instead of giving it away?</summary>
+      <p>Because a dollar makes it a decision, not another forgotten free download. You get a real guide you'll actually use — for less than a coffee, yours forever.</p>
+    </details>
+    <details>
+      <summary>Is this legal advice?</summary>
+      <p>No — it's practical education for creators, in plain English. For anything high-value or unusual, a quick consult with a lawyer is worth it.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>You built the thing. Now make it legal to share.</h2>
+    <p>Two minutes per repo turns a folder of code into a giveaway, a portfolio piece, and a box checked for open-source programs.</p>
+    <!-- TODO Mel: replace this href with your Stripe / HighLevel $1 checkout link -->
+    <a class="btn btn-gold" href="https://melcoleaied.com">Get the Guide for $1</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 MelCole AI Ed · Melodies Business Solutions ·
+  <a href="https://melcoleaied.com">melcoleaied.com</a> · YouTube: @MelCole-AI-ed<br>
+  This guide is practical education, not legal advice. No income claims are made or implied.
+</footer>
+
+</body>
+</html>
